@@ -17,8 +17,8 @@ namespace Dime.Rules.Tests
             ValidationResult runResult = engine.Validate(null);
 
             Assert.IsTrue(!runResult.IsValid);
-            Assert.IsTrue(runResult.Messages.Count() == 1);
-            Assert.IsTrue(runResult.Messages.ElementAt(0) == "Item cannot be null");
+            Assert.AreEqual(1, runResult.Messages.Count());
+            Assert.AreEqual("Item cannot be null", runResult.Messages.ElementAt(0));
         }
 
         [TestMethod]
@@ -31,8 +31,8 @@ namespace Dime.Rules.Tests
             ValidationResult runResult = engine.Validate(new Customer());
 
             Assert.IsTrue(!runResult.IsValid);
-            Assert.IsTrue(runResult.Messages.Count() == 1);
-            Assert.IsTrue(runResult.Messages.ElementAt(0) == "IsActive needs to be true");
+            Assert.AreEqual(1, runResult.Messages.Count());
+            Assert.AreEqual("IsActive needs to be true", runResult.Messages.ElementAt(0));
         }
 
         [TestMethod]
